@@ -5,21 +5,21 @@ import Card from "../../components/Card.astro";
 import Badge from "../../components/Badge.astro";
 import { getPerson, getSkills, getCertifications, getLanguages } from "../../lib/content";
 
-const lang = "en";
+const lang = "es";
 const person = getPerson();
 const skills = getSkills();
 const certifications = getCertifications();
 const languages = getLanguages();
-const summary = person.summary_en;
+const summary = person.summary_es;
 ---
-<BaseLayout lang={lang} title="About" description={summary}>
-  <Section title="About" subtitle="Profile">
+<BaseLayout lang={lang} title="Sobre mí" description={summary}>
+  <Section title="Sobre mí" subtitle="Perfil">
     <Card>
       <p class="text-lg text-black/70 dark:text-white/70">{summary}</p>
     </Card>
   </Section>
 
-  <Section title="What I do" subtitle="Differentiators">
+  <Section title="Lo que hago" subtitle="Diferenciadores">
     <div class="grid gap-6 md:grid-cols-3">
       {person.positioning.differentiators.map((item: string) => (
         <Card>
@@ -29,7 +29,7 @@ const summary = person.summary_en;
     </div>
   </Section>
 
-  <Section title="Skills" subtitle="Capabilities">
+  <Section title="Habilidades" subtitle="Skills">
     <div class="grid gap-6 md:grid-cols-2">
       {Object.entries(skills).map(([category, items]) => (
         <Card>
@@ -46,10 +46,10 @@ const summary = person.summary_en;
     </div>
   </Section>
 
-  <Section title="Languages & certifications" subtitle="Credentials">
+  <Section title="Idiomas y certificaciones" subtitle="Credenciales">
     <div class="grid gap-6 md:grid-cols-2">
       <Card>
-        <h3 class="text-lg font-semibold">Languages</h3>
+        <h3 class="text-lg font-semibold">Idiomas</h3>
         <ul class="mt-4 space-y-2 text-sm text-black/70 dark:text-white/70">
           {languages.map((item) => (
             <li>{item.name} · {item.level}</li>
@@ -57,7 +57,7 @@ const summary = person.summary_en;
         </ul>
       </Card>
       <Card>
-        <h3 class="text-lg font-semibold">Certifications</h3>
+        <h3 class="text-lg font-semibold">Certificaciones</h3>
         <ul class="mt-4 space-y-2 text-sm text-black/70 dark:text-white/70">
           {certifications.map((item) => (
             <li>{item.name}</li>

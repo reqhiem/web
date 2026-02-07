@@ -8,18 +8,18 @@ const routes = getRoutes(lang);
 const pathname = Astro.url.pathname;
 
 const withLangPrefix = (path: string) => {
-  if (lang === "en") {
-    return path === "/" ? "/en" : `/en${path}`;
+  if (lang === "es") {
+    return path === "/" ? "/es" : `/es${path}`;
   }
   return path;
 };
 
 const swapLangPath = () => {
-  if (lang === "es") {
-    return pathname === "/" ? "/en" : `/en${pathname}`;
+  if (lang === "en") {
+    return pathname === "/" ? "/es" : `/es${pathname}`;
   }
-  if (pathname === "/en") return "/";
-  return pathname.replace(/^\/en/, "") || "/";
+  if (pathname === "/es") return "/";
+  return pathname.replace(/^\/es/, "") || "/";
 };
 ---
 <header class="sticky top-0 z-40 border-b border-black/5 bg-white/70 backdrop-blur dark:border-white/10 dark:bg-black/40">
@@ -36,7 +36,7 @@ const swapLangPath = () => {
       <a
         class="rounded-full border border-black/10 px-3 py-1 text-xs uppercase tracking-[0.3em] transition hover:border-black/30 dark:border-white/20 dark:hover:border-white/40"
         href={swapLangPath()}
-        aria-label={lang === "es" ? "Switch to English" : "Cambiar a Español"}
+        aria-label={lang === "es" ? "Switch to English" : "Switch to Spanish"}
       >
         {lang === "es" ? "EN" : "ES"}
       </a>

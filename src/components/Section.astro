@@ -1,16 +1,48 @@
 ---
 const { title, subtitle } = Astro.props as { title?: string; subtitle?: string };
 ---
-<section class="py-16">
+<section class="py-16" data-gsap-section>
   <div class="container-page">
     {title ? (
-      <div class="mb-10">
+      <div class="mb-10" data-gsap-item>
         <p class="text-xs uppercase tracking-[0.3em] text-[color:var(--color-muted)] dark:text-white/60">
           {subtitle ?? ""}
         </p>
         <h2 class="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{title}</h2>
       </div>
     ) : null}
-    <slot />
+    <div data-gsap-item>
+      <slot />
+    </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from "gsap";
+
+  if (!window.__gsapSectionsInitialized) {
+    window.__gsapSectionsInitialized = true;
+    const sections = document.querySelectorAll("[data-gsap-section]");
+    sections.forEach((section) => {
+      const items = section.querySelectorAll("[data-gsap-item]");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              gsap.from(items, {
+                y: 20,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.08,
+                ease: "power3.out",
+              });
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(section);
+    });
+  }
+</script>

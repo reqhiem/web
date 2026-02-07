@@ -54,6 +54,51 @@ export const getLocalized = <T extends { _es?: string; _en?: string }>(
 export const getText = (valueEs: string, valueEn: string, lang: Language) =>
   lang === "es" ? valueEs : valueEn;
 
+const enMap: Record<string, string> = {
+  "Puente fuerte entre investigación (papers/sistemas) y delivery de producto (CRM/ERP, automatizaciones).":
+    "Strong bridge between research (papers/systems) and product delivery (CRM/ERP, automation).",
+  "Experiencia con stacks modernos + despliegue (Docker/K8s, CI/CD).":
+    "Experience with modern stacks and deployment (Docker/K8s, CI/CD).",
+  "Liderazgo técnico y ownership end-to-end (arquitectura, implementación, UI, despliegue).":
+    "Technical leadership and end-to-end ownership (architecture, implementation, UI, deployment).",
+  "Liderazgo técnico en automatizaciones (chatbot conversacional para atención vía WhatsApp).":
+    "Technical leadership in automations (conversational chatbot for WhatsApp support).",
+  "Gestión/control de infraestructura y arquitectura (Website, LMS, CRM, ERP, automatizaciones).":
+    "Infrastructure and architecture management (website, LMS, CRM, ERP, automations).",
+  "Implementación de ERP/CRM: Django REST Framework, React, Docker Compose.":
+    "ERP/CRM implementation: Django REST Framework, React, Docker Compose.",
+  "Limpieza/procesamiento de datos históricos para segmentación de prospectos.":
+    "Cleaning/processing historical data for prospect segmentation.",
+  "Automatización de procesos de negocio (No/Low Code).":
+    "Business process automation (no/low-code).",
+  "Soporte y capacitación interna sobre herramientas.":
+    "Internal support and training on tools.",
+  "Implementación de APIs REST y revisiones de código.":
+    "Implemented REST APIs and performed code reviews.",
+  "Optimización en estela-cli para mejores subidas en redes lentas.":
+    "Optimized estela-cli for better uploads on slow networks.",
+  "Arquitectura basada en microservicios con criterios de escalamiento.":
+    "Microservices-based architecture with scaling criteria.",
+  "Despliegue en Google Cloud Platform con CI/CD.":
+    "Deployment on Google Cloud Platform with CI/CD.",
+  "Culminación del programa en un año; aceptado al PhD.":
+    "Completed the program in one year; admitted to the PhD.",
+  "Cursos: Machine Learning, Deep Learning (PyTorch/HuggingFace), Reinforcement Learning.":
+    "Courses: Machine Learning, Deep Learning (PyTorch/HuggingFace), Reinforcement Learning.",
+  "2do lugar de promoción.":
+    "2nd in class.",
+  "Cursos: IA, Tópicos Avanzados de IA, Cloud Computing.":
+    "Courses: AI, Advanced AI Topics, Cloud Computing.",
+};
+
+export const localizeText = (text: string, lang: Language) => {
+  if (lang === "es") return text;
+  return enMap[text] ?? text;
+};
+
+export const localizeList = (items: string[], lang: Language) =>
+  items.map((item) => localizeText(item, lang));
+
 export const formatDateRange = (
   start: string,
   end: string | null,

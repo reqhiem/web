@@ -4,15 +4,15 @@ import Section from "../../components/Section.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { getProjects } from "../../lib/content";
 
-const lang = "en";
+const lang = "es";
 const projects = getProjects();
 const types = Array.from(new Set(projects.map((project) => project.type)));
 ---
-<BaseLayout lang={lang} title="Projects">
-  <Section title="Projects" subtitle="Filter">
+<BaseLayout lang={lang} title="Proyectos">
+  <Section title="Proyectos" subtitle="Filtro">
     <div class="flex flex-wrap gap-3">
       <button class="filter-btn rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]" data-type="all">
-        All
+        Todos
       </button>
       {types.map((type) => (
         <button class="filter-btn rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]" data-type={type}>

@@ -7,6 +7,7 @@ import Timeline from "../components/Timeline.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ResearchCard from "../components/ResearchCard.astro";
+import { Activity } from "@lucide/astro";
 import {
   getPerson,
   getSite,
@@ -15,9 +16,10 @@ import {
   getFeaturedResearch,
   getExperienceSorted,
   formatDateRange,
+  localizeList,
 } from "../lib/content";
 
-const lang = "es";
+const lang = "en";
 const site = getSite();
 const person = getPerson();
 const insights = getInsights();
@@ -32,21 +34,24 @@ const projectSection = insights.recommended_featured_sections.find((item) => ite
 const experienceRoute = routes.find((route) => route.path === "/experience");
 const contactRoute = routes.find((route) => route.path === "/contact");
 ---
-<BaseLayout lang={lang} title="Inicio" description={site.seo.description_es}>
+<BaseLayout lang={lang} title="Home" description={site.seo.description_en}>
   <Hero person={person} site={site} insights={insights} lang={lang} />
 
-  <Section title={impactSection?.title_es} subtitle={impactSection?.title_es}>
+  <Section title={impactSection?.title_en} subtitle={impactSection?.title_en}>
     <div class="grid gap-6 md:grid-cols-3">
       {proofPoints.map((point) => (
         <Card>
-          <p class="text-3xl font-semibold text-[color:var(--color-accent)]">{point.metric}</p>
-          <p class="mt-3 text-sm text-black/70 dark:text-white/70">{point.claim_es}</p>
+          <div class="flex items-center gap-3">
+            <Activity size={20} class="text-[color:var(--color-accent)]" />
+            <p class="text-3xl font-semibold text-[color:var(--color-accent)]">{point.metric}</p>
+          </div>
+          <p class="mt-3 text-sm text-black/70 dark:text-white/70">{point.claim_en}</p>
         </Card>
       ))}
     </div>
   </Section>
 
-  <Section title={researchSection?.title_es} subtitle={researchSection?.title_es}>
+  <Section title={researchSection?.title_en} subtitle={researchSection?.title_en}>
     <div class="grid gap-6 md:grid-cols-2">
       {featuredResearch.map((project) => (
         <ResearchCard project={project} lang={lang} />
@@ -54,25 +59,25 @@ const contactRoute = routes.find((route) => route.path === "/contact");
     </div>
   </Section>
 
-  <Section title={projectSection?.title_es} subtitle={projectSection?.title_es}>
+  <Section title={projectSection?.title_en} subtitle={projectSection?.title_en}>
     <div class="grid gap-6 md:grid-cols-2">
       {featuredProjects.map((project) => (
-        <ProjectCard project={project} lang={lang} />
+        <ProjectCard project={{ ...project, highlights: localizeList(project.highlights, lang) }} lang={lang} />
       ))}
     </div>
   </Section>
 
-  <Section title={experienceRoute?.label_es} subtitle={experienceRoute?.label_es}>
+  <Section title={experienceRoute?.label_en} subtitle={experienceRoute?.label_en}>
     <Timeline>
       {experience.map((item) => (
         <TimelineItem
-          title={`${item.title_es} · ${item.company}`}
+          title={`${item.title_en} · ${item.company}`}
           subtitle={item.location}
           meta={formatDateRange(item.start, item.end, lang)}
         >
-          <p>{item.summary_es}</p>
+          <p>{item.summary_en ?? item.summary_es}</p>
           <ul class="list-disc pl-4">
-            {item.highlights.map((highlight: string) => (
+            {localizeList(item.highlights, lang).map((highlight: string) => (
               <li>{highlight}</li>
             ))}
           </ul>
@@ -81,17 +86,17 @@ const contactRoute = routes.find((route) => route.path === "/contact");
     </Timeline>
   </Section>
 
-  <Section title={contactRoute?.label_es} subtitle={contactRoute?.label_es}>
+  <Section title={contactRoute?.label_en} subtitle={contactRoute?.label_en}>
     <Card className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
       <div>
-        <h3 class="text-2xl font-semibold">{site.tagline_es}</h3>
+        <h3 class="text-2xl font-semibold">{site.tagline_en}</h3>
         <p class="mt-2 text-sm text-black/70 dark:text-white/70">{person.emails[0].value}</p>
       </div>
       <a
         class="rounded-full bg-[color:var(--color-accent)] px-6 py-3 text-sm font-semibold text-white"
         href="/contact"
       >
-        {contactRoute?.label_es}
+        {contactRoute?.label_en}
       </a>
     </Card>
   </Section>

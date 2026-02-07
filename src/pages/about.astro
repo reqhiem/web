@@ -3,25 +3,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Card from "../components/Card.astro";
 import Badge from "../components/Badge.astro";
-import { getPerson, getSkills, getCertifications, getLanguages } from "../lib/content";
+import { getPerson, getSkills, getCertifications, getLanguages, localizeList } from "../lib/content";
 
-const lang = "es";
+const lang = "en";
 const person = getPerson();
 const skills = getSkills();
 const certifications = getCertifications();
 const languages = getLanguages();
-const summary = person.summary_es;
+const summary = person.summary_en;
 ---
-<BaseLayout lang={lang} title="Sobre mí" description={summary}>
-  <Section title="Sobre mí" subtitle="Perfil">
+<BaseLayout lang={lang} title="About" description={summary}>
+  <Section title="About" subtitle="Profile">
     <Card>
       <p class="text-lg text-black/70 dark:text-white/70">{summary}</p>
     </Card>
   </Section>
 
-  <Section title="Lo que hago" subtitle="Diferenciadores">
+  <Section title="What I do" subtitle="Differentiators">
     <div class="grid gap-6 md:grid-cols-3">
-      {person.positioning.differentiators.map((item: string) => (
+      {localizeList(person.positioning.differentiators, lang).map((item: string) => (
         <Card>
           <p class="text-sm text-black/70 dark:text-white/70">{item}</p>
         </Card>
@@ -29,7 +29,7 @@ const summary = person.summary_es;
     </div>
   </Section>
 
-  <Section title="Habilidades" subtitle="Skills">
+  <Section title="Skills" subtitle="Capabilities">
     <div class="grid gap-6 md:grid-cols-2">
       {Object.entries(skills).map(([category, items]) => (
         <Card>
@@ -46,10 +46,10 @@ const summary = person.summary_es;
     </div>
   </Section>
 
-  <Section title="Idiomas y certificaciones" subtitle="Credentials">
+  <Section title="Languages & certifications" subtitle="Credentials">
     <div class="grid gap-6 md:grid-cols-2">
       <Card>
-        <h3 class="text-lg font-semibold">Idiomas</h3>
+        <h3 class="text-lg font-semibold">Languages</h3>
         <ul class="mt-4 space-y-2 text-sm text-black/70 dark:text-white/70">
           {languages.map((item) => (
             <li>{item.name} · {item.level}</li>
@@ -57,7 +57,7 @@ const summary = person.summary_es;
         </ul>
       </Card>
       <Card>
-        <h3 class="text-lg font-semibold">Certificaciones</h3>
+        <h3 class="text-lg font-semibold">Certifications</h3>
         <ul class="mt-4 space-y-2 text-sm text-black/70 dark:text-white/70">
           {certifications.map((item) => (
             <li>{item.name}</li>

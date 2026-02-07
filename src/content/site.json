@@ -5,8 +5,8 @@
     "title": "Joel Perca — AI & Software Engineer",
     "tagline_es": "Ingeniería de software + investigación aplicada en IA para construir sistemas escalables con impacto real.",
     "tagline_en": "Software engineering + applied AI research to build scalable, real-world systems.",
-    "domain": "reqhiem.netlify.app",
-    "default_language": "es",
+    "domain": "reqhiem.dev",
+    "default_language": "en",
     "languages": ["es", "en"],
     "routes": [
       { "path": "/", "label_es": "Inicio", "label_en": "Home" },
@@ -37,7 +37,7 @@
       ],
       "social": {
         "linkedin": "https://www.linkedin.com/in/joelperca/",
-        "personal_site": "reqhiem.netlify.app"
+        "personal_site": "reqhiem.dev"
       }
     },
     "ui": {
@@ -61,7 +61,7 @@
     }
   },
   "person": {
-    "name": "Joel Cristian Perca Quispe",
+    "name": "Joel Perca",
     "headline_es": "AI & Software Engineer",
     "headline_en": "AI / Software Engineer",
     "location": {
@@ -76,7 +76,7 @@
     "phones": [{ "value": "+51 986 461 041", "primary": true }],
     "links": [
       { "label": "LinkedIn", "url": "https://www.linkedin.com/in/joelperca/" },
-      { "label": "Website", "url": "https://reqhiem.netlify.app/" }
+      { "label": "Website", "url": "https://reqhiem.dev/" }
     ],
     "summary_es": "Ingeniero de Software e Investigador de AI/ML con 4+ años de experiencia. Enfocado en sistemas escalables (microservicios, Docker/Kubernetes) e investigación aplicada (video urbano, visual analytics, Agentic RAG). Experiencia implementando CRM/ERP y automatizaciones (WhatsApp, generación de certificados) con impacto medible.",
     "summary_en": "Software Engineer with experience in scalable web systems and applied AI/ML. Strong in Django/DRF, React/TypeScript, DevOps (Docker/Kubernetes) and automation. Research interests include urban video understanding, visual analytics, and agentic retrieval systems.",

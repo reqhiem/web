@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://reqhiem.netlify.app/sitemap.xml
+Sitemap: https://reqhiem.dev/sitemap.xml

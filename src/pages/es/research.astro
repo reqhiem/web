@@ -5,11 +5,11 @@ import ResearchCard from "../../components/ResearchCard.astro";
 import Card from "../../components/Card.astro";
 import { getResearch } from "../../lib/content";
 
-const lang = "en";
+const lang = "es";
 const research = getResearch();
 ---
-<BaseLayout lang={lang} title="Research">
-  <Section title="Research" subtitle="Projects">
+<BaseLayout lang={lang} title="Investigación">
+  <Section title="Investigación" subtitle="Research">
     <div class="grid gap-6 md:grid-cols-2">
       {research.projects.map((project) => (
         <ResearchCard project={project} lang={lang} />
@@ -17,14 +17,14 @@ const research = getResearch();
     </div>
   </Section>
 
-  <Section title="Collaboration" subtitle="Callout">
+  <Section title="Colaboración" subtitle="Callout">
     <Card>
-      <h3 class="text-xl font-semibold">Let’s collaborate.</h3>
+      <h3 class="text-xl font-semibold">¿Trabajamos juntos?</h3>
       <p class="mt-3 text-sm text-black/70 dark:text-white/70">
-        Open to research collaborations in computer vision, agentic RAG systems, and visual analytics.
+        Abierto a colaboraciones en visión por computadora, sistemas agentic RAG y visual analytics.
       </p>
-      <a class="mt-4 inline-flex rounded-full bg-[color:var(--color-accent)] px-5 py-2 text-sm font-semibold text-white" href="/en/contact">
-        Get in touch
+      <a class="mt-4 inline-flex rounded-full bg-[color:var(--color-accent)] px-5 py-2 text-sm font-semibold text-white" href="/es/contact">
+        Conversemos
       </a>
     </Card>
   </Section>

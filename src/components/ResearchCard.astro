@@ -1,6 +1,7 @@
 ---
 import Card from "./Card.astro";
 import Badge from "./Badge.astro";
+import { Sparkles } from "@lucide/astro";
 import type { Language } from "../lib/content";
 
 const { project, lang } = Astro.props as { project: any; lang: Language };
@@ -12,7 +13,10 @@ const role = lang === "es" ? project.role_es : project.role_en;
     <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">
       {role}
     </p>
-    <h3 class="text-xl font-semibold">{project.title}</h3>
+    <div class="mt-2 flex items-center gap-2">
+      <Sparkles size={18} class="text-[color:var(--color-accent)]" />
+      <h3 class="text-xl font-semibold">{project.title}</h3>
+    </div>
   </div>
   <p class="text-sm text-black/70 dark:text-white/70">{description}</p>
   <div class="flex flex-wrap gap-2">

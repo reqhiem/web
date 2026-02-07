@@ -58,9 +58,9 @@ const structuredData = {
 
     <script is:inline>
       const stored = localStorage.getItem("theme");
-      if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-        document.documentElement.classList.add("dark");
-      }
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const shouldDark = stored ? stored === "dark" : prefersDark;
+      document.documentElement.classList.toggle("dark", shouldDark);
     </script>
     <script type="application/ld+json" is:inline>
       {JSON.stringify(structuredData)}

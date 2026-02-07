@@ -1,5 +1,6 @@
 ---
 import type { Language } from "../lib/content";
+import { Sparkles, ArrowUpRight, Link2 } from "@lucide/astro";
 
 const { person, site, insights, lang } = Astro.props as {
   person: any;
@@ -15,45 +16,70 @@ const ctaPrimary = lang === "es" ? site.ui.cta_primary.label_es : site.ui.cta_pr
 const ctaSecondary = lang === "es" ? site.ui.cta_secondary.label_es : site.ui.cta_secondary.label_en;
 const withLang = (href: string) => {
   if (href.startsWith("http") || href.startsWith("/assets")) return href;
-  return lang === "en" ? `/en${href}` : href;
+  return lang === "es" ? `/es${href}` : href;
 };
 const ctaPrimaryHref = withLang(site.ui.cta_primary.href);
 const ctaSecondaryHref = withLang(site.ui.cta_secondary.href);
 ---
 <section class="border-b border-black/5 py-20 dark:border-white/10">
-  <div class="container-page grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+  <div class="container-page grid gap-10 lg:grid-cols-[1.3fr_0.7fr]" data-gsap="hero">
     <div>
-      <p class="text-xs uppercase tracking-[0.3em] text-[color:var(--color-muted)] dark:text-white/60">
+      <p class="text-xs uppercase tracking-[0.3em] text-[color:var(--color-muted)] dark:text-white/60" data-gsap-item>
         {headline}
       </p>
-      <h1 class="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight md:text-5xl" data-gsap-item>
         {person.name}
       </h1>
-      <p class="mt-4 max-w-2xl text-lg text-black/70 dark:text-white/70">{tagline}</p>
-      <div class="mt-6 flex flex-wrap gap-4">
+      <p class="mt-4 max-w-2xl text-lg text-black/70 dark:text-white/70" data-gsap-item>{tagline}</p>
+      <div class="mt-6 flex flex-wrap gap-4" data-gsap-item>
         <a
           class="rounded-full bg-[color:var(--color-accent)] px-6 py-3 text-sm font-semibold text-white"
           href={ctaPrimaryHref}
         >
-          {ctaPrimary}
+          <span class="inline-flex items-center gap-2">
+            <ArrowUpRight size={16} />
+            {ctaPrimary}
+          </span>
         </a>
         <a
           class="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-black/80 transition hover:border-black/40 dark:border-white/20 dark:text-white/80"
           href={ctaSecondaryHref}
         >
-          {ctaSecondary}
+          <span class="inline-flex items-center gap-2">
+            <Link2 size={16} />
+            {ctaSecondary}
+          </span>
         </a>
       </div>
     </div>
-    <div class="surface p-6">
+    <div class="surface p-6" data-gsap-item>
       <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">
         {lang === "es" ? "Foco" : "Focus"}
       </p>
       <ul class="mt-4 space-y-3 text-sm text-black/70 dark:text-white/70">
         {bullets.map((bullet: string) => (
-          <li>• {bullet}</li>
+          <li class="flex items-start gap-2">
+            <Sparkles size={16} class="mt-0.5 text-[color:var(--color-accent)]" />
+            <span>{bullet}</span>
+          </li>
         ))}
       </ul>
     </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from "gsap";
+
+  const hero = document.querySelector("[data-gsap='hero']");
+  if (hero) {
+    const items = hero.querySelectorAll("[data-gsap-item]");
+    gsap.from(items, {
+      y: 16,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: "power3.out",
+    });
+  }
+</script>

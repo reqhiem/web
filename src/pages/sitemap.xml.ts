@@ -8,9 +8,9 @@ export async function GET() {
   routes.forEach((path) => {
     urls.add(path);
     if (path === "/") {
-      urls.add("/en");
+      urls.add("/es");
     } else {
-      urls.add(`/en${path}`);
+      urls.add(`/es${path}`);
     }
   });
 

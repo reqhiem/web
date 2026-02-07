@@ -2,17 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { getProjects } from "../lib/content";
+import { getProjects, localizeList } from "../lib/content";
 
-const lang = "es";
+const lang = "en";
 const projects = getProjects();
 const types = Array.from(new Set(projects.map((project) => project.type)));
 ---
-<BaseLayout lang={lang} title="Proyectos">
-  <Section title="Proyectos" subtitle="Filtro">
+<BaseLayout lang={lang} title="Projects">
+  <Section title="Projects" subtitle="Filter">
     <div class="flex flex-wrap gap-3">
       <button class="filter-btn rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]" data-type="all">
-        Todos
+        All
       </button>
       {types.map((type) => (
         <button class="filter-btn rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]" data-type={type}>
@@ -24,7 +24,7 @@ const types = Array.from(new Set(projects.map((project) => project.type)));
     <div class="mt-8 grid gap-6 md:grid-cols-2" id="project-grid">
       {projects.map((project) => (
         <div class="project-card" data-type={project.type}>
-          <ProjectCard project={project} lang={lang} />
+          <ProjectCard project={{ ...project, highlights: localizeList(project.highlights, lang) }} lang={lang} />
         </div>
       ))}
     </div>

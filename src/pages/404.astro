@@ -3,16 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Card from "../components/Card.astro";
 
-const lang = "es";
+const lang = "en";
 ---
-<BaseLayout lang={lang} title="No encontrado" noIndex={true}>
-  <Section title="Página no encontrada" subtitle="404">
+<BaseLayout lang={lang} title="Not found" noIndex={true}>
+  <Section title="Page not found" subtitle="404">
     <Card>
       <p class="text-sm text-black/70 dark:text-white/70">
-        La página que buscas no existe o fue movida.
+        The page you’re looking for does not exist or was moved.
       </p>
       <a class="mt-4 inline-flex rounded-full bg-[color:var(--color-accent)] px-5 py-2 text-sm font-semibold text-white" href="/">
-        Volver al inicio
+        Back to home
       </a>
     </Card>
   </Section>
