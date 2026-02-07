@@ -1,11 +1,42 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
-	<Welcome />
+  <div class="max-w-7xl">
+    <h1 class="uppercase text-9xl font-bold">
+      <span class="inline-block">j</span>
+      <span class="inline-block">o</span>
+      <span class="inline-block">e</span>
+      <span class="inline-block">l</span>
+      <span class="inline-block">&nbsp;</span>
+      <span class="inline-block">p</span>
+      <span class="inline-block">e</span>
+      <span class="inline-block">r</span>
+      <span class="inline-block">c</span>
+      <span class="inline-block">a</span>
+    </h1>
+  </div>
 </Layout>
+
+<script>
+  import { gsap } from "gsap";
+  const letters = document.querySelectorAll('h1 span');
+    
+    // Create the animation
+    gsap.fromTo(letters, 
+      {
+        y: 100,
+        opacity: 0,
+        rotateX: -90,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        rotateX: 0,
+        stagger: 0.1,
+        duration: 1,
+        ease: "back.out(1.7)",
+      }
+    );
+</script>
