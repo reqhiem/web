@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://reqhiem.netlify.app",
   vite: {
     plugins: [tailwindcss()],
   },

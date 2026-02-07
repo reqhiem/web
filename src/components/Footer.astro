@@ -1,0 +1,29 @@
+---
+import { getPerson, getSite } from "../lib/content";
+import type { Language } from "../lib/content";
+
+const { lang } = Astro.props as { lang: Language };
+const person = getPerson();
+const site = getSite();
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-black/5 py-10 text-sm dark:border-white/10">
+  <div class="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="uppercase tracking-[0.2em] text-xs">{person.name}</p>
+      <p class="opacity-70">
+        {lang === "es" ? "Construido con Astro" : "Built with Astro"} · {year}
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-4">
+      {person.links.map((link) => (
+        <a class="opacity-70 transition hover:opacity-100" href={link.url} target="_blank" rel="noreferrer">
+          {link.label}
+        </a>
+      ))}
+      <a class="opacity-70 transition hover:opacity-100" href={`https://${site.domain}`}>
+        {site.domain}
+      </a>
+    </div>
+  </div>
+</footer>

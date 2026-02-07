@@ -1,0 +1,76 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { buildCanonical, getSeoDescription, getSite, getPerson } from "../lib/content";
+
+const {
+  title,
+  description,
+  lang,
+  path,
+  noIndex = false,
+} = Astro.props;
+
+const site = getSite();
+const person = getPerson();
+const canonical = buildCanonical(path ?? Astro.url.pathname);
+const metaDescription = description ?? getSeoDescription(lang);
+const pageTitle = title ? `${title} · ${person.name}` : site.title;
+const twitterCard = "summary_large_image";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  jobTitle: lang === "es" ? person.headline_es : person.headline_en,
+  url: `https://${site.domain}`,
+  sameAs: person.links.map((link) => link.url),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: person.location.city,
+    addressRegion: person.location.region,
+    addressCountry: person.location.country,
+  },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="keywords" content={site.seo.keywords.join(", ")} />
+    <link rel="canonical" href={canonical} />
+
+    {noIndex ? <meta name="robots" content="noindex, nofollow" /> : null}
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+
+    <script is:inline>
+      const stored = localStorage.getItem("theme");
+      if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+    <script type="application/ld+json" is:inline>
+      {JSON.stringify(structuredData)}
+    </script>
+  </head>
+  <body class="bg-[color:var(--color-paper)] text-[color:var(--color-ink)] dark:bg-[#0b0f14] dark:text-[#f6f4ef]">
+    <Navbar lang={lang} />
+    <main class="min-h-[70vh]">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

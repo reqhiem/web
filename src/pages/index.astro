@@ -1,42 +1,98 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import Card from "../components/Card.astro";
+import Timeline from "../components/Timeline.astro";
+import TimelineItem from "../components/TimelineItem.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ResearchCard from "../components/ResearchCard.astro";
+import {
+  getPerson,
+  getSite,
+  getInsights,
+  getFeaturedProjects,
+  getFeaturedResearch,
+  getExperienceSorted,
+  formatDateRange,
+} from "../lib/content";
+
+const lang = "es";
+const site = getSite();
+const person = getPerson();
+const insights = getInsights();
+const routes = site.routes;
+const featuredProjects = getFeaturedProjects();
+const featuredResearch = getFeaturedResearch();
+const experience = getExperienceSorted().slice(0, 4);
+const proofPoints = person.positioning.proof_points;
+const impactSection = insights.recommended_featured_sections.find((item) => item.id === "impact");
+const researchSection = insights.recommended_featured_sections.find((item) => item.id === "featured-research");
+const projectSection = insights.recommended_featured_sections.find((item) => item.id === "featured-projects");
+const experienceRoute = routes.find((route) => route.path === "/experience");
+const contactRoute = routes.find((route) => route.path === "/contact");
 ---
+<BaseLayout lang={lang} title="Inicio" description={site.seo.description_es}>
+  <Hero person={person} site={site} insights={insights} lang={lang} />
 
-<Layout>
-  <div class="max-w-7xl">
-    <h1 class="uppercase text-9xl font-bold">
-      <span class="inline-block">j</span>
-      <span class="inline-block">o</span>
-      <span class="inline-block">e</span>
-      <span class="inline-block">l</span>
-      <span class="inline-block">&nbsp;</span>
-      <span class="inline-block">p</span>
-      <span class="inline-block">e</span>
-      <span class="inline-block">r</span>
-      <span class="inline-block">c</span>
-      <span class="inline-block">a</span>
-    </h1>
-  </div>
-</Layout>
+  <Section title={impactSection?.title_es} subtitle={impactSection?.title_es}>
+    <div class="grid gap-6 md:grid-cols-3">
+      {proofPoints.map((point) => (
+        <Card>
+          <p class="text-3xl font-semibold text-[color:var(--color-accent)]">{point.metric}</p>
+          <p class="mt-3 text-sm text-black/70 dark:text-white/70">{point.claim_es}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
 
-<script>
-  import { gsap } from "gsap";
-  const letters = document.querySelectorAll('h1 span');
-    
-    // Create the animation
-    gsap.fromTo(letters, 
-      {
-        y: 100,
-        opacity: 0,
-        rotateX: -90,
-      },
-      {
-        y: 0,
-        opacity: 1,
-        rotateX: 0,
-        stagger: 0.1,
-        duration: 1,
-        ease: "back.out(1.7)",
-      }
-    );
-</script>
+  <Section title={researchSection?.title_es} subtitle={researchSection?.title_es}>
+    <div class="grid gap-6 md:grid-cols-2">
+      {featuredResearch.map((project) => (
+        <ResearchCard project={project} lang={lang} />
+      ))}
+    </div>
+  </Section>
+
+  <Section title={projectSection?.title_es} subtitle={projectSection?.title_es}>
+    <div class="grid gap-6 md:grid-cols-2">
+      {featuredProjects.map((project) => (
+        <ProjectCard project={project} lang={lang} />
+      ))}
+    </div>
+  </Section>
+
+  <Section title={experienceRoute?.label_es} subtitle={experienceRoute?.label_es}>
+    <Timeline>
+      {experience.map((item) => (
+        <TimelineItem
+          title={`${item.title_es} · ${item.company}`}
+          subtitle={item.location}
+          meta={formatDateRange(item.start, item.end, lang)}
+        >
+          <p>{item.summary_es}</p>
+          <ul class="list-disc pl-4">
+            {item.highlights.map((highlight: string) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        </TimelineItem>
+      ))}
+    </Timeline>
+  </Section>
+
+  <Section title={contactRoute?.label_es} subtitle={contactRoute?.label_es}>
+    <Card className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h3 class="text-2xl font-semibold">{site.tagline_es}</h3>
+        <p class="mt-2 text-sm text-black/70 dark:text-white/70">{person.emails[0].value}</p>
+      </div>
+      <a
+        class="rounded-full bg-[color:var(--color-accent)] px-6 py-3 text-sm font-semibold text-white"
+        href="/contact"
+      >
+        {contactRoute?.label_es}
+      </a>
+    </Card>
+  </Section>
+</BaseLayout>

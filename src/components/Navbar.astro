@@ -1,0 +1,77 @@
+---
+import { getPerson, getRoutes } from "../lib/content";
+import type { Language } from "../lib/content";
+
+const { lang } = Astro.props as { lang: Language };
+const person = getPerson();
+const routes = getRoutes(lang);
+const pathname = Astro.url.pathname;
+
+const withLangPrefix = (path: string) => {
+  if (lang === "en") {
+    return path === "/" ? "/en" : `/en${path}`;
+  }
+  return path;
+};
+
+const swapLangPath = () => {
+  if (lang === "es") {
+    return pathname === "/" ? "/en" : `/en${pathname}`;
+  }
+  if (pathname === "/en") return "/";
+  return pathname.replace(/^\/en/, "") || "/";
+};
+---
+<header class="sticky top-0 z-40 border-b border-black/5 bg-white/70 backdrop-blur dark:border-white/10 dark:bg-black/40">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a class="text-sm font-semibold uppercase tracking-[0.2em]" href={withLangPrefix("/")}> {person.name} </a>
+    <nav class="hidden items-center gap-6 text-sm uppercase tracking-[0.2em] md:flex">
+      {routes.map((route) => (
+        <a class="opacity-70 transition hover:opacity-100" href={withLangPrefix(route.path)}>
+          {route.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-3">
+      <a
+        class="rounded-full border border-black/10 px-3 py-1 text-xs uppercase tracking-[0.3em] transition hover:border-black/30 dark:border-white/20 dark:hover:border-white/40"
+        href={swapLangPath()}
+        aria-label={lang === "es" ? "Switch to English" : "Cambiar a Español"}
+      >
+        {lang === "es" ? "EN" : "ES"}
+      </a>
+      <button
+        class="rounded-full border border-black/10 px-3 py-1 text-xs uppercase tracking-[0.3em] transition hover:border-black/30 dark:border-white/20 dark:hover:border-white/40"
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+      >
+        Theme
+      </button>
+    </div>
+  </div>
+  <div class="container-page pb-4 md:hidden">
+    <details class="rounded-xl border border-black/10 p-3 dark:border-white/15">
+      <summary class="cursor-pointer text-xs uppercase tracking-[0.2em]">
+        {lang === "es" ? "Menú" : "Menu"}
+      </summary>
+      <div class="mt-3 flex flex-col gap-3 text-sm uppercase tracking-[0.2em]">
+        {routes.map((route) => (
+          <a class="opacity-70 transition hover:opacity-100" href={withLangPrefix(route.path)}>
+            {route.label}
+          </a>
+        ))}
+      </div>
+    </details>
+  </div>
+  <script is:inline>
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        const root = document.documentElement;
+        const isDark = root.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+    }
+  </script>
+</header>

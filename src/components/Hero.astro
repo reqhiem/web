@@ -1,0 +1,59 @@
+---
+import type { Language } from "../lib/content";
+
+const { person, site, insights, lang } = Astro.props as {
+  person: any;
+  site: any;
+  insights: any;
+  lang: Language;
+};
+
+const tagline = lang === "es" ? site.tagline_es : site.tagline_en;
+const headline = lang === "es" ? person.headline_es : person.headline_en;
+const bullets = lang === "es" ? insights.hero_bullets_es : insights.hero_bullets_en;
+const ctaPrimary = lang === "es" ? site.ui.cta_primary.label_es : site.ui.cta_primary.label_en;
+const ctaSecondary = lang === "es" ? site.ui.cta_secondary.label_es : site.ui.cta_secondary.label_en;
+const withLang = (href: string) => {
+  if (href.startsWith("http") || href.startsWith("/assets")) return href;
+  return lang === "en" ? `/en${href}` : href;
+};
+const ctaPrimaryHref = withLang(site.ui.cta_primary.href);
+const ctaSecondaryHref = withLang(site.ui.cta_secondary.href);
+---
+<section class="border-b border-black/5 py-20 dark:border-white/10">
+  <div class="container-page grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+    <div>
+      <p class="text-xs uppercase tracking-[0.3em] text-[color:var(--color-muted)] dark:text-white/60">
+        {headline}
+      </p>
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
+        {person.name}
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-black/70 dark:text-white/70">{tagline}</p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a
+          class="rounded-full bg-[color:var(--color-accent)] px-6 py-3 text-sm font-semibold text-white"
+          href={ctaPrimaryHref}
+        >
+          {ctaPrimary}
+        </a>
+        <a
+          class="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-black/80 transition hover:border-black/40 dark:border-white/20 dark:text-white/80"
+          href={ctaSecondaryHref}
+        >
+          {ctaSecondary}
+        </a>
+      </div>
+    </div>
+    <div class="surface p-6">
+      <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">
+        {lang === "es" ? "Foco" : "Focus"}
+      </p>
+      <ul class="mt-4 space-y-3 text-sm text-black/70 dark:text-white/70">
+        {bullets.map((bullet: string) => (
+          <li>• {bullet}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

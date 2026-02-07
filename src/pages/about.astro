@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Card from "../components/Card.astro";
+import Badge from "../components/Badge.astro";
+import { getPerson, getSkills, getCertifications, getLanguages } from "../lib/content";
+
+const lang = "es";
+const person = getPerson();
+const skills = getSkills();
+const certifications = getCertifications();
+const languages = getLanguages();
+const summary = person.summary_es;
+---
+<BaseLayout lang={lang} title="Sobre mí" description={summary}>
+  <Section title="Sobre mí" subtitle="Perfil">
+    <Card>
+      <p class="text-lg text-black/70 dark:text-white/70">{summary}</p>
+    </Card>
+  </Section>
+
+  <Section title="Lo que hago" subtitle="Diferenciadores">
+    <div class="grid gap-6 md:grid-cols-3">
+      {person.positioning.differentiators.map((item: string) => (
+        <Card>
+          <p class="text-sm text-black/70 dark:text-white/70">{item}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <Section title="Habilidades" subtitle="Skills">
+    <div class="grid gap-6 md:grid-cols-2">
+      {Object.entries(skills).map(([category, items]) => (
+        <Card>
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">
+            {category}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {(items as string[]).map((item) => (
+              <Badge label={item} />
+            ))}
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <Section title="Idiomas y certificaciones" subtitle="Credentials">
+    <div class="grid gap-6 md:grid-cols-2">
+      <Card>
+        <h3 class="text-lg font-semibold">Idiomas</h3>
+        <ul class="mt-4 space-y-2 text-sm text-black/70 dark:text-white/70">
+          {languages.map((item) => (
+            <li>{item.name} · {item.level}</li>
+          ))}
+        </ul>
+      </Card>
+      <Card>
+        <h3 class="text-lg font-semibold">Certificaciones</h3>
+        <ul class="mt-4 space-y-2 text-sm text-black/70 dark:text-white/70">
+          {certifications.map((item) => (
+            <li>{item.name}</li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  </Section>
+</BaseLayout>

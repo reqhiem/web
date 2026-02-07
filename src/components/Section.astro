@@ -1,0 +1,16 @@
+---
+const { title, subtitle } = Astro.props as { title?: string; subtitle?: string };
+---
+<section class="py-16">
+  <div class="container-page">
+    {title ? (
+      <div class="mb-10">
+        <p class="text-xs uppercase tracking-[0.3em] text-[color:var(--color-muted)] dark:text-white/60">
+          {subtitle ?? ""}
+        </p>
+        <h2 class="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{title}</h2>
+      </div>
+    ) : null}
+    <slot />
+  </div>
+</section>

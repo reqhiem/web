@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Card from "../components/Card.astro";
+import { getPerson, getPrimaryEmail } from "../lib/content";
+
+const lang = "es";
+const person = getPerson();
+const email = getPrimaryEmail();
+const linkedin = person.links.find((link) => link.label.toLowerCase().includes("linkedin"));
+---
+<BaseLayout lang={lang} title="Contacto">
+  <Section title="Contacto" subtitle="Hablemos">
+    <div class="grid gap-6 md:grid-cols-2">
+      <Card>
+        <h3 class="text-xl font-semibold">Conversemos</h3>
+        <p class="mt-2 text-sm text-black/70 dark:text-white/70">
+          {person.location.city}, {person.location.region} · {person.location.country}
+        </p>
+        <div class="mt-4 space-y-2 text-sm">
+          <p>Email: <span id="email-value">{email}</span></p>
+          {linkedin ? (
+            <p>
+              LinkedIn:
+              <a class="underline" href={linkedin.url} target="_blank" rel="noreferrer">
+                {linkedin.url}
+              </a>
+            </p>
+          ) : null}
+        </div>
+        <button
+          id="copy-email"
+          class="mt-4 rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]"
+          type="button"
+        >
+          Copiar email
+        </button>
+      </Card>
+
+      <Card>
+        <h3 class="text-xl font-semibold">Mensaje rápido</h3>
+        <form class="mt-4 space-y-3" action={`mailto:${email}`} method="post" enctype="text/plain">
+          <input class="w-full rounded-lg border border-black/10 bg-transparent px-4 py-2 text-sm" type="text" name="name" placeholder="Nombre" aria-label="Nombre" />
+          <input class="w-full rounded-lg border border-black/10 bg-transparent px-4 py-2 text-sm" type="email" name="email" placeholder="Email" aria-label="Email" />
+          <textarea class="w-full rounded-lg border border-black/10 bg-transparent px-4 py-2 text-sm" name="message" rows="4" placeholder="Mensaje" aria-label="Mensaje"></textarea>
+          <button class="rounded-full bg-[color:var(--color-accent)] px-6 py-2 text-sm font-semibold text-white" type="submit">
+            Enviar
+          </button>
+        </form>
+      </Card>
+    </div>
+  </Section>
+
+  <script is:inline>
+    const button = document.getElementById("copy-email");
+    const value = document.getElementById("email-value");
+    if (button && value) {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(value.textContent || "");
+          button.textContent = "Copiado";
+        } catch {
+          button.textContent = "No disponible";
+        }
+        setTimeout(() => {
+          button.textContent = "Copiar email";
+        }, 2000);
+      });
+    }
+  </script>
+</BaseLayout>

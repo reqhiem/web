@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import ResearchCard from "../components/ResearchCard.astro";
+import Card from "../components/Card.astro";
+import { getResearch } from "../lib/content";
+
+const lang = "es";
+const research = getResearch();
+---
+<BaseLayout lang={lang} title="Investigación">
+  <Section title="Investigación" subtitle="Research">
+    <div class="grid gap-6 md:grid-cols-2">
+      {research.projects.map((project) => (
+        <ResearchCard project={project} lang={lang} />
+      ))}
+    </div>
+  </Section>
+
+  <Section title="Colaboración" subtitle="Callout">
+    <Card>
+      <h3 class="text-xl font-semibold">¿Trabajamos juntos?</h3>
+      <p class="mt-3 text-sm text-black/70 dark:text-white/70">
+        Abierto a colaboraciones en visión por computadora, sistemas agentic RAG y visual analytics.
+      </p>
+      <a class="mt-4 inline-flex rounded-full bg-[color:var(--color-accent)] px-5 py-2 text-sm font-semibold text-white" href="/contact">
+        Conversemos
+      </a>
+    </Card>
+  </Section>
+</BaseLayout>
