@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Section from "../../components/Section.astro";
 import Card from "../../components/Card.astro";
+import { Mail, MapPin, Linkedin, Clipboard } from "@lucide/astro";
 import { getPerson, getPrimaryEmail } from "../../lib/content";
 
 const lang = "es";
@@ -11,40 +12,63 @@ const linkedin = person.links.find((link) => link.label.toLowerCase().includes("
 ---
 <BaseLayout lang={lang} title="Contacto">
   <Section title="Contacto" subtitle="Hablemos">
-    <div class="grid gap-6 md:grid-cols-2">
-      <Card>
-        <h3 class="text-xl font-semibold">Conversemos</h3>
-        <p class="mt-2 text-sm text-black/70 dark:text-white/70">
-          {person.location.city}, {person.location.region} · {person.location.country}
-        </p>
-        <div class="mt-4 space-y-2 text-sm">
-          <p>Email: <span id="email-value">{email}</span></p>
-          {linkedin ? (
-            <p>
-              LinkedIn:
-              <a class="underline" href={linkedin.url} target="_blank" rel="noreferrer">
-                {linkedin.url}
-              </a>
-            </p>
-          ) : null}
+    <div class="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
+      <Card className="relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 [background:radial-gradient(circle_at_top,rgba(255,90,54,0.3),transparent_55%)]"></div>
+        <div class="relative">
+          <h3 class="text-xl font-semibold">Conversemos</h3>
+          <p class="mt-2 text-sm text-black/70 dark:text-white/70">
+            {person.location.city}, {person.location.region} · {person.location.country}
+          </p>
+          <div class="mt-6 space-y-4 text-sm">
+            <div class="flex items-center gap-3">
+              <Mail size={18} class="text-[color:var(--color-accent)]" />
+              <span id="email-value">{email}</span>
+            </div>
+            {linkedin ? (
+              <div class="flex items-center gap-3">
+                <Linkedin size={18} class="text-[color:var(--color-accent)]" />
+                <a class="underline" href={linkedin.url} target="_blank" rel="noreferrer">
+                  {linkedin.url}
+                </a>
+              </div>
+            ) : null}
+            <div class="flex items-center gap-3">
+              <MapPin size={18} class="text-[color:var(--color-accent)]" />
+              <span>Disponible para remoto global y colaboraciones de investigación.</span>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button
+              id="copy-email"
+              class="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]"
+              type="button"
+            >
+              <Clipboard size={14} />
+              Copiar email
+            </button>
+            <a
+              class="inline-flex items-center gap-2 rounded-full bg-[color:var(--color-accent)] px-5 py-2 text-xs uppercase tracking-[0.2em] text-white"
+              href={`mailto:${email}`}
+            >
+              <Mail size={14} />
+              Envíame un email
+            </a>
+          </div>
         </div>
-        <button
-          id="copy-email"
-          class="mt-4 rounded-full border border-black/10 px-4 py-2 text-xs uppercase tracking-[0.2em]"
-          type="button"
-        >
-            Copiar email
-          </button>
       </Card>
 
       <Card>
         <h3 class="text-xl font-semibold">Mensaje rápido</h3>
-        <form class="mt-4 space-y-3" action={`mailto:${email}`} method="post" enctype="text/plain">
-          <input class="w-full rounded-lg border border-black/10 bg-transparent px-4 py-2 text-sm" type="text" name="name" placeholder="Nombre" aria-label="Nombre" />
-          <input class="w-full rounded-lg border border-black/10 bg-transparent px-4 py-2 text-sm" type="email" name="email" placeholder="Email" aria-label="Email" />
-          <textarea class="w-full rounded-lg border border-black/10 bg-transparent px-4 py-2 text-sm" name="message" rows="4" placeholder="Mensaje" aria-label="Mensaje"></textarea>
+        <p class="mt-2 text-sm text-black/70 dark:text-white/70">
+          Esto abre tu cliente de correo con un mensaje prellenado.
+        </p>
+        <form class="mt-6 space-y-3" action={`mailto:${email}`} method="post" enctype="text/plain">
+          <input class="w-full rounded-lg border border-black/20 bg-white/60 px-4 py-2 text-sm shadow-sm transition focus:border-black/40 focus:outline-none dark:border-white/15 dark:bg-white/5 dark:focus:border-white/40" type="text" name="name" placeholder="Nombre" aria-label="Nombre" />
+          <input class="w-full rounded-lg border border-black/20 bg-white/60 px-4 py-2 text-sm shadow-sm transition focus:border-black/40 focus:outline-none dark:border-white/15 dark:bg-white/5 dark:focus:border-white/40" type="email" name="email" placeholder="Email" aria-label="Email" />
+          <textarea class="w-full rounded-lg border border-black/20 bg-white/60 px-4 py-2 text-sm shadow-sm transition focus:border-black/40 focus:outline-none dark:border-white/15 dark:bg-white/5 dark:focus:border-white/40" name="message" rows="4" placeholder="Mensaje" aria-label="Mensaje"></textarea>
           <button class="rounded-full bg-[color:var(--color-accent)] px-6 py-2 text-sm font-semibold text-white" type="submit">
-            Enviar
+            Enviar mensaje
           </button>
         </form>
       </Card>

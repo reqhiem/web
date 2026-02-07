@@ -65,9 +65,9 @@
     "headline_es": "AI & Software Engineer",
     "headline_en": "AI / Software Engineer",
     "location": {
-      "city": "Arequipa",
-      "region": "AQP",
-      "country": "Perú"
+      "city": "Rio de Janeiro",
+      "region": "RJ",
+      "country": "Brazil"
     },
     "emails": [
       { "value": "joelperca.vc@gmail.com", "primary": true },
@@ -97,7 +97,21 @@
         "Liderazgo técnico y ownership end-to-end (arquitectura, implementación, UI, despliegue)."
       ],
       "proof_points": [
-        { "metric": "90%", "claim_es": "Reducción del tiempo de emisión de certificados mediante automatización con Python.", "claim_en": "Reduced certificate issuance time by 90% via Python automation." }
+        {
+          "metric": "90%",
+          "claim_es": "Reducción del tiempo en procesos operativos clave mediante automatización con Python.",
+          "claim_en": "Reduced time spent on key operational processes by 90% through Python automation."
+        },
+        {
+          "metric": "Multi-system",
+          "claim_es": "Integración de CRM/ERP, LMS y canales de mensajería para flujos de trabajo end-to-end.",
+          "claim_en": "Integrated CRM/ERP, LMS, and messaging channels into end-to-end workflows."
+        },
+        {
+          "metric": "Scalable",
+          "claim_es": "Arquitecturas con microservicios y CI/CD para despliegues confiables y escalables.",
+          "claim_en": "Microservices and CI/CD architecture for reliable, scalable deployments."
+        }
       ]
     }
   },
@@ -174,7 +188,7 @@
       "title_en": "Tech Lead",
       "location": "Lima, PE",
       "start": "2024-10",
-      "end": null,
+      "end": "2025-03",
       "summary_es": "Encargado del área de transformación digital: implementación de proyectos, soporte y evolución de CRM/ERP, automatizaciones y arquitectura basada en microservicios.",
       "highlights": [
         "Liderazgo técnico en automatizaciones (chatbot conversacional para atención vía WhatsApp).",
