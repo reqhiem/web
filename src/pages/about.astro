@@ -3,8 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Card from "../components/Card.astro";
 import Badge from "../components/Badge.astro";
+import GithubInsights from "../components/GithubInsights.astro";
 import { getPerson, getSkills, getCertifications, getLanguages, localizeList } from "../lib/content";
-import { aggregateCommitsByWeek, getGithubUsername } from "../lib/github";
+import { getGithubUsername } from "../lib/github";
+import { fetchGithubInsights } from "../lib/github-graphql";
 
 const lang = "en";
 const person = getPerson();
@@ -14,34 +16,14 @@ const languages = getLanguages();
 const summary = person.summary_en;
 
 const githubLink = person.links.find((link) => link.label.toLowerCase().includes("github"));
-const githubUsername = getGithubUsername(githubLink?.url) ?? "reqhiem";
-const repoName = "reqhiem";
-const repoUrl = `https://github.com/${githubUsername}/${repoName}`;
+const githubUsername =
+  (import.meta.env.GITHUB_USERNAME as string | undefined) ??
+  getGithubUsername(githubLink?.url) ??
+  "reqhiem";
+const githubToken = import.meta.env.GITHUB_TOKEN as string | undefined;
+const githubRepoUrl = `https://github.com/${githubUsername}`;
 
-const repoResponse = await fetch(`https://api.github.com/repos/${githubUsername}/${repoName}`);
-const repo = repoResponse.ok ? await repoResponse.json() : null;
-
-const langResponse = await fetch(`https://api.github.com/repos/${githubUsername}/${repoName}/languages`);
-const langData = langResponse.ok ? await langResponse.json() : {};
-const totalBytes = Object.values(langData).reduce((acc, value) => acc + (value as number), 0);
-const languagesChart = Object.entries(langData)
-  .map(([name, bytes]) => ({
-    name,
-    bytes: bytes as number,
-    percent: totalBytes ? Math.round(((bytes as number) / totalBytes) * 100) : 0,
-  }))
-  .sort((a, b) => b.bytes - a.bytes)
-  .slice(0, 6);
-
-const commitsResponse = await fetch(
-  `https://api.github.com/repos/${githubUsername}/${repoName}/commits?per_page=100`
-);
-const commitData = commitsResponse.ok ? await commitsResponse.json() : [];
-const commitPoints = aggregateCommitsByWeek(
-  commitData
-    .map((item: any) => ({ date: item.commit?.author?.date }))
-    .filter((item: any) => item.date)
-).slice(-12);
+const insights = await fetchGithubInsights({ username: githubUsername, token: githubToken, months: 6 });
 ---
 <BaseLayout lang={lang} title="About" description={summary}>
   <Section title="About" subtitle="Profile">
@@ -60,177 +42,27 @@ const commitPoints = aggregateCommitsByWeek(
     </div>
   </Section>
 
-  <Section title="GitHub insights" subtitle="Live repository signal">
-    <div class="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
-      <Card>
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">
-              Repository
-            </p>
-            <h3 class="text-xl font-semibold">{repo?.name ?? "reqhiem"}</h3>
-            <p class="mt-2 text-sm text-black/70 dark:text-white/70">
-              {repo?.description ?? "Personal research + engineering lab."}
-            </p>
-          </div>
-          <a class="text-xs uppercase tracking-[0.2em] underline" href={repoUrl} target="_blank" rel="noreferrer">
-            Open
-          </a>
-        </div>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">Stars</p>
-            <p class="text-2xl font-semibold">{repo?.stargazers_count ?? "—"}</p>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">Forks</p>
-            <p class="text-2xl font-semibold">{repo?.forks_count ?? "—"}</p>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">Open issues</p>
-            <p class="text-2xl font-semibold">{repo?.open_issues_count ?? "—"}</p>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">Last update</p>
-            <p class="text-2xl font-semibold">
-              {repo?.updated_at ? repo.updated_at.slice(0, 10) : "—"}
-            </p>
-          </div>
-        </div>
-      </Card>
-
-      <Card>
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-semibold">Languages</h3>
-          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-muted)] dark:text-white/60">
-            Top 6
-          </p>
-        </div>
-        <div class="mt-6 flex items-center gap-6">
-          <div id="lang-chart" class="relative h-40 w-40"></div>
-          <div class="space-y-2 text-sm">
-            {languagesChart.map((item) => (
-              <div class="flex items-center justify-between gap-4">
-                <span>{item.name}</span>
-                <span class="text-black/60 dark:text-white/70">{item.percent}%</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div class="mt-8">
-          <h3 class="text-lg font-semibold">Commit rhythm</h3>
-          <div id="commit-chart" class="relative mt-4 h-28 w-full"></div>
-        </div>
-      </Card>
-    </div>
-
-    <script type="application/json" id="github-data">
-      {JSON.stringify({ languagesChart, commitPoints })}
-    </script>
-
-    <script>
-      import * as d3 from "d3";
-
-      const dataEl = document.getElementById("github-data");
-      if (dataEl) {
-        const { languagesChart, commitPoints } = JSON.parse(dataEl.textContent || "{}");
-
-        const langContainer = d3.select("#lang-chart");
-        if (!langContainer.empty() && Array.isArray(languagesChart)) {
-          const size = 140;
-          const radius = size / 2;
-          const svg = langContainer
-            .append("svg")
-            .attr("width", size)
-            .attr("height", size)
-            .append("g")
-            .attr("transform", `translate(${radius}, ${radius})`);
-
-          const color = d3.scaleOrdinal()
-            .domain(languagesChart.map((d) => d.name))
-            .range(["#ff5a36", "#ffd166", "#06d6a0", "#4ea8de", "#4361ee", "#b5179e"]);
-
-          const pie = d3.pie().value((d) => d.bytes);
-          const arc = d3.arc().innerRadius(radius * 0.55).outerRadius(radius);
-
-          const tooltip = langContainer
-            .append("div")
-            .style("position", "absolute")
-            .style("padding", "6px 10px")
-            .style("background", "rgba(15, 23, 42, 0.9)")
-            .style("color", "white")
-            .style("font-size", "12px")
-            .style("border-radius", "999px")
-            .style("pointer-events", "none")
-            .style("opacity", 0);
-
-          svg
-            .selectAll("path")
-            .data(pie(languagesChart))
-            .enter()
-            .append("path")
-            .attr("d", arc)
-            .attr("fill", (d) => color(d.data.name))
-            .on("mousemove", (event, d) => {
-              tooltip
-                .style("opacity", 1)
-                .style("left", `${event.offsetX + 10}px`)
-                .style("top", `${event.offsetY - 10}px`)
-                .text(`${d.data.name} · ${d.data.percent}%`);
-            })
-            .on("mouseleave", () => tooltip.style("opacity", 0));
-        }
-
-        const commitContainer = d3.select("#commit-chart");
-        if (!commitContainer.empty() && Array.isArray(commitPoints) && commitPoints.length) {
-          const width = (commitContainer.node() as HTMLElement).clientWidth;
-          const height = 100;
-          const svg = commitContainer.append("svg").attr("width", width).attr("height", height);
-
-          const x = d3
-            .scaleBand()
-            .domain(commitPoints.map((d) => d.week))
-            .range([0, width])
-            .padding(0.2);
-
-          const y = d3
-            .scaleLinear()
-            .domain([0, d3.max(commitPoints, (d) => d.count) || 1])
-            .range([height - 10, 10]);
-
-          const tooltip = commitContainer
-            .append("div")
-            .style("position", "absolute")
-            .style("padding", "6px 10px")
-            .style("background", "rgba(15, 23, 42, 0.9)")
-            .style("color", "white")
-            .style("font-size", "12px")
-            .style("border-radius", "999px")
-            .style("pointer-events", "none")
-            .style("opacity", 0);
-
-          svg
-            .selectAll("rect")
-            .data(commitPoints)
-            .enter()
-            .append("rect")
-            .attr("x", (d) => x(d.week) ?? 0)
-            .attr("y", (d) => y(d.count))
-            .attr("width", x.bandwidth())
-            .attr("height", (d) => height - 10 - y(d.count))
-            .attr("fill", "#ff5a36")
-            .attr("rx", 6)
-            .on("mousemove", (event, d) => {
-              tooltip
-                .style("opacity", 1)
-                .style("left", `${event.offsetX + 10}px`)
-                .style("top", `${event.offsetY - 10}px`)
-                .text(`${d.week} · ${d.count} commits`);
-            })
-            .on("mouseleave", () => tooltip.style("opacity", 0));
-        }
-      }
-    </script>
+  <Section title="GitHub insights" subtitle="General activity signal">
+    <GithubInsights
+      profile={insights.profile}
+      repoUrl={githubRepoUrl}
+      languagesChart={insights.languagesChart}
+      activityPoints={insights.activityPoints}
+      summary={insights.summary}
+      labels={{
+        repoLabel: "Profile",
+        totalReposLabel: "Total repos",
+        totalStarsLabel: "Total stars",
+        totalForksLabel: "Total forks",
+        followersLabel: "Followers",
+        languagesLabel: "Languages",
+        topLabel: "Top 6",
+        noLanguages: "Language data unavailable.",
+        noActivity: "Activity data unavailable.",
+        activityLabel: "Activity pulse",
+        activityHelper: "Last 6 months · contributions",
+      }}
+    />
   </Section>
 
   <Section title="Skills" subtitle="Capabilities">
